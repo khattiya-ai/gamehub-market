@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEHUB MARKET</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}header{padding:20px;background:#151d33;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.logo{font-size:22px;font-weight:bold;color:#43d9ff}button{background:#7655ff;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}main{max-width:1000px;margin:auto;padding:25px}.hero{padding:35px 20px;background:linear-gradient(120deg,#30245f,#16445a);border-radius:18px;text-align:center}.hero h1{font-size:32px}.hero p{color:#d1d9ed}input,select{padding:13px;border-radius:9px;border:1px solid #35415e;background:#17223a;color:white;width:100%;margin:8px 0}.games,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}.game,.product{background:#17223a;padding:18px;border-radius:13px;border:1px solid #293653}.game{text-align:center;cursor:pointer}.game b{display:block;margin-top:8px}.product small{color:#43d9ff}.product p{color:#aab6d0;font-size:13px}.title{margin-top:35px}.notice{background:#392e1a;color:#f8dfa7;padding:15px;border-radius:12px;margin-top:30px;font-size:13px}footer{text-align:center;color:#8794b1;padding:25px}
+</style>
+</head>
+<body>
+<header><div class="logo">GAMEHUB MARKET</div><button onclick="alert('ระบบสมาชิกจะพัฒนาในขั้นตอนถัดไป')">เข้าสู่ระบบ</button></header>
+<main>
+<section class="hero"><h1>ตลาดกลางเกมออนไลน์</h1><p>ค้นหาเกมที่คุณชื่นชอบ และเลือกดูประกาศต่าง ๆ</p><button onclick="document.getElementById('market').scrollIntoView()">เลือกดูประกาศ</button></section>
+<h2 class="title">เลือกหมวดหมู่เกม</h2>
+<div class="games"><div class="game" onclick="filterGame('Free Fire')">🔥<b>Free Fire</b></div><div class="game" onclick="filterGame('Honkai: Star Rail')">🚄<b>Honkai: Star Rail</b></div><div class="game" onclick="filterGame('Delta Force')">🎯<b>Delta Force</b></div><div class="game" onclick="filterGame('ROV')">⚔️<b>ROV</b></div><div class="game" onclick="filterGame('Genshin Impact')">✨<b>Genshin Impact</b></div></div>
+<h2 class="title" id="market">ประกาศซื้อขาย</h2>
+<input id="search" placeholder="ค้นหาประกาศหรือชื่อเกม..." oninput="showProducts()">
+<select id="filter" onchange="showProducts()"><option value="">ทุกเกม</option><option>Free Fire</option><option>Honkai: Star Rail</option><option>Delta Force</option><option>ROV</option><option>Genshin Impact</option></select>
+<div class="products" id="products"></div>
+<div class="notice">ข้อควรทราบ: ประกาศที่แสดงเป็นข้อมูลตัวอย่าง เว็บไซต์ยังไม่มีระบบซื้อขายเงินจริง โปรดตรวจสอบข้อกำหนดของผู้พัฒนาเกมแต่ละเกมก่อนซื้อขายบัญชี</div>
+</main>
+<footer>GAMEHUB MARKET © 2026</footer>
+<script>
+const items=[{game:"Free Fire",name:"ตัวอย่างประกาศ Free Fire",price:"ยังไม่กำหนดราคา"},{game:"Honkai: Star Rail",name:"ตัวอย่างประกาศ Honkai",price:"ยังไม่กำหนดราคา"},{game:"Delta Force",name:"ตัวอย่างประกาศ Delta Force",price:"ยังไม่กำหนดราคา"},{game:"ROV",name:"ตัวอย่างประกาศ ROV",price:"ยังไม่กำหนดราคา"},{game:"Genshin Impact",name:"ตัวอย่างประกาศ Genshin",price:"ยังไม่กำหนดราคา"}];
+function filterGame(g){document.getElementById("filter").value=g;showProducts();document.getElementById("market").scrollIntoView()}
+function showProducts(){let q=document.getElementById("search").value.toLowerCase(),g=document.getElementById("filter").value;let data=items.filter(x=>(!g||x.game===g)&&(x.name.toLowerCase().includes(q)||x.game.toLowerCase().includes(q)));document.getElementById("products").innerHTML=data.map(x=>`<div class="product"><small>${x.game}</small><h3>${x.name}</h3><p>ประกาศตัวอย่างสำหรับทดสอบเว็บไซต์</p><b>${x.price}</b></div>`).join("")||"<p>ไม่พบประกาศ</p>"}showProducts();
+</script>
+</body>
+</html>
